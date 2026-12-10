@@ -1,0 +1,15 @@
+---
+// /compliance-tracker/manage/: one landlord's tracker, opened by the emailed link (#t=<token>). Private
+// to whoever holds the link, so never indexed and left out of the sitemap (scripts/generate-sitemap.mjs).
+import Page from '../../../layouts/Page.astro';
+import main from '../../../bodies/compliance-tracker/manage.html?raw';
+import css from '../../../bodies/compliance-tracker/page.css?raw';
+
+const page = {
+  "title": "Your Rental Deadlines | NJ Landlord Compliance Tracker",
+  "description": "Your NJ landlord compliance tracker: your properties, their deadlines and your reminder settings.",
+  "canonical": "https://www.njpropertymanager.com/compliance-tracker/manage/",
+  "robots": "noindex, nofollow",
+};
+---
+<Page {...page} main={main} css={css} />

@@ -1,0 +1,43 @@
+---
+// /compliance-tracker/: the NJ landlord compliance tracker (a free tool with a paid plan). The body is
+// src/bodies/compliance-tracker/main.html; /js/compliance-tracker.js draws it from /api/landlord-tracker/,
+// which forwards to the OS `landlord-tracker` function. Every rule lives in the OS
+// (supabase/functions/_shared/njLandlordCompliance.ts). Hidden behind the OS go-live switch
+// landlord_tracker_mode: closed, the page points to /landlord-checklist/.
+import Page from '../../layouts/Page.astro';
+import { site } from '../../site.config.mjs';
+import main from '../../bodies/compliance-tracker/main.html?raw';
+import css from '../../bodies/compliance-tracker/page.css?raw';
+
+const page = {
+  "title": "NJ Landlord Compliance Tracker: Free Deadline Reminders | Proactive Property Management",
+  "description": "Enter your New Jersey rental and see every state deadline: lead-safe certificates, landlord registration, smoke and CO certificates and tenant notices. Free email reminders before each one.",
+  "canonical": "https://www.njpropertymanager.com/compliance-tracker/",
+  "og": {
+    "title": "NJ Landlord Compliance Tracker | PPM",
+    "description": "Every New Jersey rental deadline for your property, with free email reminders before each one."
+  },
+  "twitter": { "site": true },
+  "jsonLd": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NJ Landlord Compliance Tracker",
+      "url": "https://www.njpropertymanager.com/compliance-tracker/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "provider": { "@type": "Organization", "name": site.name, "url": site.baseUrl }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.njpropertymanager.com/" },
+        { "@type": "ListItem", "position": 2, "name": "NJ Landlord Compliance Tracker", "item": "https://www.njpropertymanager.com/compliance-tracker/" }
+      ]
+    }
+  ]
+};
+---
+<Page {...page} main={main} css={css} />

@@ -19,8 +19,9 @@ const DIST = join(ROOT, 'dist');
 const BASE = site.baseUrl;
 const SKIP = new Set(['_astro', 'api', 'images', 'scripts', 'styles', 'js']);
 // Built pages that are not for search: the listing template is filled in by script from a query
-// string, so its one URL is the same empty shell for every rental.
-const EXCLUDE = new Set([`${BASE}/rentals/listing/`]);
+// string, so its one URL is the same empty shell for every rental. The tracker's manage page is one
+// landlord's private view, opened by an emailed link.
+const EXCLUDE = new Set([`${BASE}/rentals/listing/`, `${BASE}/compliance-tracker/manage/`]);
 
 const jsonFiles = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : [])
   .map((f) => [f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(dir, f), 'utf8'))]);
