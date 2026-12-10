@@ -1,0 +1,69 @@
+<main id="main">
+<section class="page-hero ct-hero">
+<div class="wrap">
+<p class="ct-eyebrow"><a href="/compliance-tracker/">NJ landlord compliance tracker</a></p>
+<h1>Your rental deadlines</h1>
+<p class="lead" id="ct-who">Opening your tracker&hellip;</p>
+</div>
+</section>
+
+<section class="ct-tool">
+<div class="wrap ct-narrow">
+<noscript><div class="ct-card"><p>Your tracker needs JavaScript. Call {{phone.display}} and we&rsquo;ll help.</p></div></noscript>
+
+<div id="ct-notice" class="ct-card ct-notice" role="status" hidden></div>
+
+<div id="ct-missing" class="ct-card" hidden>
+<h2>This link didn&rsquo;t open a tracker</h2>
+<p>It may have expired or been replaced by a newer one. Enter your email on the <a href="/compliance-tracker/">tracker page</a> and we&rsquo;ll send a fresh link.</p>
+</div>
+
+<div id="ct-account" class="ct-card ct-account" hidden>
+<div class="ct-account-row">
+<div><p class="ct-label">Plan</p><p id="ct-plan-name" class="ct-value"></p></div>
+<div><p class="ct-label">Reminder emails</p><p class="ct-value"><label class="ct-toggle"><input type="checkbox" id="ct-reminders"> <span id="ct-reminders-text"></span></label></p></div>
+</div>
+<div class="ct-account-actions">
+<button type="button" class="btn btn-gold ct-small" id="ct-upgrade" hidden></button>
+<button type="button" class="btn btn-ghost ct-small" id="ct-billing" hidden>Manage billing</button>
+</div>
+<p id="ct-account-help" class="ct-help"></p>
+</div>
+
+<div id="ct-properties"></div>
+
+<div id="ct-editor" class="ct-card" hidden>
+<h2 id="ct-editor-title">Add a property</h2>
+<form id="ct-form" class="ct-form" novalidate>
+<div class="ct-grid">
+<div class="ct-field ct-wide"><label for="ct-address">Property address</label><input id="ct-address" name="address" type="text" required maxlength="300" autocomplete="street-address"></div>
+<div class="ct-field"><label for="ct-municipality">Town <span class="ct-opt">(optional)</span></label><input id="ct-municipality" name="municipality" type="text" maxlength="100"></div>
+<div class="ct-field"><label for="ct-units">Units in the building</label><input id="ct-units" name="unit_count" type="number" min="1" max="500" step="1" required value="1"></div>
+<div class="ct-field"><label for="ct-year">Year built</label><input id="ct-year" name="year_built" type="number" min="1600" max="2100" step="1"><span class="ct-help">Lead-safe rules apply to buildings from before 1978.</span></div>
+<div class="ct-field ct-check"><input id="ct-owner" name="owner_occupied" type="checkbox"><label for="ct-owner">I live in one of the units</label></div>
+<div class="ct-field"><label for="ct-exempt">Lead-safe exemption</label>
+<select id="ct-exempt" name="lead_exemption">
+<option value="none">None that I know of</option>
+<option value="lead_free_cert">Certified free of lead-based paint</option>
+<option value="dca_registered_10yr">3+ units, registered with DCA 10+ years, no open violations</option>
+<option value="seasonal">1&ndash;2 family seasonal rental, under 6 months a year</option>
+</select></div>
+<div class="ct-field"><label for="ct-reg">Landlord registration filed on <span class="ct-opt">(if filed)</span></label><input id="ct-reg" name="registration_filed_on" type="date"></div>
+<div class="ct-field"><label for="ct-regchange">Registration details changed on <span class="ct-opt">(optional)</span></label><input id="ct-regchange" name="registration_changed_on" type="date"></div>
+<div class="ct-field"><label for="ct-renew">Town renewal date <span class="ct-opt">(optional)</span></label><input id="ct-renew" name="municipal_renewal_on" type="date"></div>
+</div>
+<h3>Rental units</h3>
+<div id="ct-unit-list" class="ct-unit-list"></div>
+<button type="button" id="ct-add-unit" class="btn btn-ghost ct-small">Add a unit</button>
+<div class="ct-actions"><button type="submit" class="btn btn-gold" id="ct-submit">Save property</button> <button type="button" class="btn btn-ghost" id="ct-cancel">Cancel</button></div>
+<p id="ct-form-error" class="ct-error" role="alert" hidden></p>
+</form>
+</div>
+
+<p><button type="button" class="btn btn-ghost" id="ct-add-property" hidden>Add a property</button></p>
+
+<p class="ct-legal">This tracker covers New Jersey state rules as of December 2026 and links each item to its official source. It is general information, not legal advice. Towns can add their own requirements; check with your municipality. Keep this page&rsquo;s link private: anyone who has it can see and edit your properties.</p>
+</div>
+</section>
+<script defer src="/js/compliance-tracker.js"></script>
+</main>

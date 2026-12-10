@@ -1,0 +1,68 @@
+/* /compliance-tracker/ and /compliance-tracker/manage/: the NJ landlord compliance tracker. Form, then
+   the deadline list as raised Paper White cards (DESIGN.md §5), status shown in words AND a color bar. */
+.ct-narrow > * { max-width: 820px; }
+.ct-eyebrow { font-weight: 700; color: var(--tideline-teal); margin: 0 0 8px; letter-spacing: 0.02em; }
+.ct-eyebrow a { color: inherit; }
+.ct-tool { padding: clamp(36px, 6vw, 64px) 0; }
+.ct-tool > .wrap > * + * { margin-top: 28px; }
+.ct-card { background: var(--white); border: 1px solid var(--border); border-top: var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-card); padding: clamp(20px, 4vw, 32px); }
+.ct-card h2 { font-size: var(--fs-h3); margin: 0 0 10px; }
+.ct-tool [hidden] { display: none !important; }
+.ct-form h2 { margin: 0 0 16px; font-size: var(--fs-h3); }
+.ct-form h3 { margin: 28px 0 6px; font-size: 1.0625rem; }
+.ct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.ct-field { display: flex; flex-direction: column; gap: 6px; }
+.ct-field.ct-wide { grid-column: 1 / -1; }
+.ct-field label { font-weight: 600; color: var(--navy); font-size: 0.9375rem; }
+.ct-field input:not([type="checkbox"]), .ct-field select { min-height: 48px; padding: 0 14px; border: 2px solid var(--border); border-radius: var(--r-lg); font: inherit; background: var(--white); width: 100%; }
+.ct-field input:focus, .ct-field select:focus { border-color: var(--teal); outline: none; }
+.ct-check { flex-direction: row; align-items: center; gap: 10px; align-self: end; min-height: 48px; }
+.ct-check input { width: 20px; height: 20px; }
+.ct-opt { font-weight: 400; color: var(--slate); }
+.ct-help { font-size: 0.875rem; color: var(--slate); margin: 0; }
+.ct-hp { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; margin: 0; }
+.ct-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ct-actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+.ct-small { min-height: 44px; }
+.ct-error { color: #a12c2c; font-weight: 600; margin-top: 12px; }
+.ct-msg { margin-top: 12px; font-weight: 600; color: var(--navy); }
+.ct-unit-list { display: flex; flex-direction: column; gap: 14px; margin: 12px 0 14px; }
+.ct-unit { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; background: var(--ice); }
+.ct-unit-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ct-unit-head input { max-width: 220px; min-height: 40px; padding: 0 12px; border: 2px solid var(--border); border-radius: var(--r); font: inherit; }
+.ct-unit .ct-grid { gap: 12px 16px; }
+.ct-link { background: none; border: 0; padding: 0; color: var(--deep-teal); text-decoration: underline; cursor: pointer; font: inherit; }
+.ct-inline { display: flex; gap: 12px; flex-wrap: wrap; }
+.ct-inline input { flex: 1 1 240px; min-height: 48px; padding: 0 14px; border: 2px solid var(--border); border-radius: var(--r-lg); font: inherit; }
+.ct-legal { font-size: 0.875rem; color: var(--slate); }
+
+/* the deadline list */
+.ct-results { outline: none; }
+.ct-summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.ct-summary li { border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 0.9375rem; background: var(--white); }
+.ct-group h3 { font-size: 1rem; margin: 22px 0 10px; color: var(--navy); }
+.ct-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ct-item { background: var(--white); border: 1px solid var(--border); border-left: 6px solid var(--mist-line); border-radius: var(--r); padding: 14px 16px; }
+.ct-item.s-overdue { border-left-color: #b3261e; }
+.ct-item.s-due_soon { border-left-color: #c98a00; }
+.ct-item.s-upcoming { border-left-color: var(--tideline-teal); }
+.ct-item.s-done { opacity: 0.7; }
+.ct-item-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.ct-item-title { font-weight: 700; color: var(--navy); margin: 0; }
+.ct-when { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s-overdue .ct-when { color: #b3261e; }
+.ct-item-detail { margin: 6px 0 0; color: var(--pier-slate); font-size: 0.9375rem; }
+.ct-item-meta { margin: 8px 0 0; font-size: 0.8125rem; color: var(--slate); display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.ct-done { display: inline-flex; gap: 6px; align-items: center; }
+.ct-property-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.ct-property-head h2 { margin: 0; }
+.ct-account-row { display: flex; gap: 32px; flex-wrap: wrap; }
+.ct-label { margin: 0; font-size: 0.8125rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; }
+.ct-value { margin: 4px 0 0; font-weight: 700; color: var(--navy); }
+.ct-account-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.ct-close { border-top: var(--rule); padding: clamp(40px, 6vw, 64px) 0; background: var(--white); }
+.ct-close .btn + .btn { margin-left: 8px; }
+@media (max-width: 640px) {
+  .ct-grid { grid-template-columns: minmax(0, 1fr); }
+  .ct-close .btn + .btn { margin: 10px 0 0; }
+}
